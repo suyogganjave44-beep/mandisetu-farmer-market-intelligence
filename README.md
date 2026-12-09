@@ -18,6 +18,8 @@ Farmers struggle to find the right market, compare prices across locations, find
 | Buyer connectivity | Verified buyers listed with the order flow |
 | Order tracking | Requested → Buyer matched → Pickup scheduled → Paid |
 | Multilingual | English, Hindi, Marathi |
+| Accounts & roles | Register/login as farmer, FPO or verified buyer; scrypt-hashed passwords, signed HttpOnly session cookies |
+| Role-driven orders | Buyer accepts → farmer schedules pickup → buyer marks paid |
 
 ## Responsible AI
 - Verified market data is clearly labelled and kept separate from estimates and AI suggestions.
@@ -52,6 +54,13 @@ GEMINI_API_KEY=your_key npm start   # key is optional
 ```
 Open http://localhost:8080
 
+## Environment variables
+| Name | Purpose |
+|---|---|
+| `SESSION_SECRET` | **Required in production**: long random string that signs login cookies |
+| `GEMINI_API_KEY` | Optional: enables Gemini advice |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` / `KV_REST_API_TOKEN`) | Persistent storage for accounts, orders and pools; in-memory if unset |
+
 ## Deploy to Google Cloud Run
 ```bash
 gcloud run deploy mandisetu --source . --region asia-south1 \
@@ -67,7 +76,7 @@ gcloud run deploy mandisetu --source . --region asia-south1 \
 ## Limitations and roadmap
 - Prices are **sample data**; next step is a live Agmarknet / data.gov.in adapter
 - Transport and handling rates are configurable defaults, not live quotes
-- Pools and orders are in memory; production would use a database
+- Storage is a simple key-value blob store; a relational database would be the next step at scale
 
 ## License
 MIT

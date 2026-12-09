@@ -4,34 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MandiSetu – Transparent Markets for Farmers</title>
-<meta name="description" content="Compare mandi prices, see net take-home, sell together with your FPO.">
+<meta name="description" content="Compare mandi prices, see net take-home, sell together with your FPO and track orders with verified buyers.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header><h1 id="title">MandiSetu</h1>
-<label for="lang"><span id="l-lang">Language</span></label>
-<select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></header>
+<header>
+<h1>🌾 MandiSetu</h1>
+<nav aria-label="Main"><button type="button" data-view="market">Market</button><button type="button" data-view="orders" data-auth hidden>My orders</button><button type="button" data-view="pools">Pools</button></nav>
+<div class="right"><label for="lang" class="sr">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>
+<span id="who"></span><button type="button" id="logout" hidden>Log out</button></div>
+</header>
+<p id="error" role="alert"></p>
 <main id="main">
-<section aria-labelledby="h-find"><h2 id="h-find">Find the best market</h2>
-<form id="form">
-<label for="commodity"><span id="l-crop">Crop</span></label><select id="commodity" required></select>
+<section id="hero"><h2>Know your real price before you sell</h2><p>Compare mandis by what you actually take home, sell together with your FPO, and track every order.</p></section>
+<section id="auth" aria-labelledby="h-auth"><h2 id="h-auth">Log in or create an account</h2>
+<div class="grid">
+<form id="login" class="card"><h3>Log in</h3>
+<label for="le">Email</label><input id="le" type="email" autocomplete="email" required>
+<label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+<button type="submit">Log in</button></form>
+<form id="register" class="card"><h3>Create account</h3>
+<label for="rn">Full name</label><input id="rn" maxlength="60" autocomplete="name" required>
+<label for="re">Email</label><input id="re" type="email" autocomplete="email" required>
+<label for="rp">Password (min 8 characters)</label><input id="rp" type="password" minlength="8" autocomplete="new-password" required>
+<label for="rr">I am a</label><select id="rr"><option value="farmer">Farmer</option><option value="fpo">FPO / Farmer group</option><option value="buyer">Verified buyer</option></select>
+<button type="submit">Sign up</button></form>
+</div></section>
+<section id="view-market" aria-labelledby="h-find"><h2 id="h-find">Find the best market</h2>
+<form id="form"><label for="commodity"><span id="l-crop">Crop</span></label><select id="commodity" required></select>
 <label for="qty"><span id="l-qty">Quantity (quintals)</span></label><input id="qty" type="number" min="1" max="100000" value="10" required inputmode="numeric">
-<button type="submit" id="b-go">Compare</button>
-</form>
-<p id="error" role="alert"></p></section>
-<section aria-labelledby="h-res"><h2 id="h-res">Results</h2>
+<button type="submit" id="b-go">Compare</button></form>
 <p class="note" id="disc"></p>
 <div class="scroll"><table><caption class="sr">Markets ranked by estimated take-home</caption>
 <thead><tr><th scope="col">#</th><th scope="col" id="t-m">Market</th><th scope="col" id="t-p">Price/qtl</th><th scope="col" id="t-n">Take-home (est.)</th><th scope="col" id="t-s">Data</th><th scope="col"><span class="sr">Action</span></th></tr></thead>
 <tbody id="rows"></tbody></table></div>
 <div id="advice" aria-live="polite" class="card"></div></section>
-<section aria-labelledby="h-fpo"><h2 id="h-fpo">Sell together (FPO)</h2>
-<form id="pool"><label for="fpo">FPO name</label><input id="fpo" maxlength="60" required>
-<button type="submit">Add my lot to pool</button></form>
-<p id="poolout" aria-live="polite"></p></section>
-<section aria-labelledby="h-ord"><h2 id="h-ord">My orders</h2>
-<ul id="orders"></ul><p id="status" aria-live="polite" class="sr"></p></section>
+<section id="view-orders" aria-labelledby="h-ord" hidden><h2 id="h-ord">My orders</h2>
+<p class="note">Farmers create requests from the Market tab. Buyers accept, farmers schedule pickup, buyers mark paid.</p>
+<ul id="orders" class="list"></ul><p id="no-orders"></p></section>
+<section id="view-pools" aria-labelledby="h-pool" hidden><h2 id="h-pool">Collective selling pools</h2>
+<form id="poolform" hidden><label for="pc">Crop</label><select id="pc"></select>
+<label for="pq">Your lot (quintals)</label><input id="pq" type="number" min="1" max="100000" required inputmode="numeric">
+<button type="submit">Add my lot to the pool</button></form>
+<p class="note">Bulk premiums are negotiated with buyers and are not guaranteed.</p>
+<ul id="pools" class="list"></ul></section>
 </main>
 <script src="app.js"></script>
 </body></html>
