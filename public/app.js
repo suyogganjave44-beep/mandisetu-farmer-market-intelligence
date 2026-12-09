@@ -20,7 +20,6 @@
     return data;
   }
 
-  // 1. 3D Perspective Tilt Micro-Interactions
   function bind3DTilt() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.querySelectorAll('.card, .stat-card').forEach((card) => {
@@ -38,7 +37,6 @@
     });
   }
 
-  // 2. Auth UI Sync
   function syncAuthUI() {
     const logoutBtn = $('#logout-btn');
     const userBadge = $('#user-badge');
@@ -69,7 +67,6 @@
     syncAuthUI();
   }
 
-  // 3. Load Prices, Crops & Map
   async function loadMarketData(crop = '', qty = 10) {
     try {
       const query = new URLSearchParams({ ...(crop ? { crop } : {}), quantity: String(qty) });
@@ -169,7 +166,6 @@
     });
   }
 
-  // 4. Pools & Orders
   async function loadPools() {
     try {
       const data = await api('/api/pools');
@@ -210,7 +206,6 @@
     }[ch]));
   }
 
-  // 5. Event Listeners
   document.addEventListener('DOMContentLoaded', async () => {
     bind3DTilt();
     $('#lang-select').value = state.lang;

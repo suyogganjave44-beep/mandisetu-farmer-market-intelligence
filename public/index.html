@@ -23,6 +23,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#scroll-3d-stage">Showcase</a>
         <a href="#markets">Markets</a>
         <a href="#map-section">Map</a>
         <a href="#crops">Crops</a>
@@ -47,47 +48,85 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <!-- 3D Interactive Hero -->
-    <section id="top" class="hero" aria-labelledby="hero-heading">
-      <div id="hero-3d-canvas" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
+    <!-- 320vh Cinema Scroll-Scrubbed 3D Exploded-View Stage -->
+    <section id="scroll-3d-stage" class="scroll-stage" aria-label="Interactive 3D Agri-Ecosystem Showcase">
+      <div class="sticky-viewport">
+        <canvas id="cinema-3d-canvas" aria-hidden="true"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
 
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            Transparent markets for India’s farmers
-          </span>
-          <h1 id="hero-heading">Better markets. Better harvests. Better futures.</h1>
-          <p class="hero-subtitle">
-            Empowering India’s agricultural community with intelligent market insights, transparent AGMARKNET pricing, collective selling pools, and AI-powered selling opportunities.
-          </p>
+        <!-- Telemetry Progress Bar -->
+        <div class="scroll-hud" aria-hidden="true">
+          <span class="hud-label">SCROLL TO EXPLODE ECOSYSTEM</span>
+          <div class="hud-track"><div id="hud-fill" class="hud-fill"></div></div>
+          <span id="hud-percent" class="hud-percent">00%</span>
+        </div>
 
+        <!-- Beat 01: 0% - 25% -->
+        <div class="story-beat beat-left active" data-beat="0">
+          <span class="eyebrow-pill"><span class="pulse-dot"></span>01 / TRANSPARENT AGRI-INTELLIGENCE</span>
+          <h1>Better markets.<br>Better harvests.</h1>
+          <p>Empowering India’s farmers with real-time AGMARKNET discovery, net take-home precision, and AI trade intelligence.</p>
           <div class="hero-actions">
-            <a href="#markets" class="btn btn-primary">Explore Markets</a>
-            <a href="#crops" class="btn btn-secondary">Discover MandiSetu</a>
+            <a href="#markets" class="btn btn-primary">Explore Live Markets</a>
+            <a href="#auth-section" class="btn btn-secondary">Get Started</a>
           </div>
+        </div>
 
-          <dl class="hero-stats" aria-label="Platform highlights">
-            <div class="stat-card">
-              <dt>markets on the map</dt>
-              <dd id="stat-markets" data-target="28">28+</dd>
-            </div>
-            <div class="stat-card">
-              <dt>crops tracked</dt>
-              <dd id="stat-crops" data-target="24">24+</dd>
-            </div>
-            <div class="stat-card">
-              <dt>languages</dt>
-              <dd id="stat-langs" data-target="3">3</dd>
-            </div>
-            <div class="stat-card">
-              <dt>roles: farmer, FPO, buyer</dt>
-              <dd id="stat-roles" data-target="3">3</dd>
-            </div>
-          </dl>
+        <!-- Beat 02: 25% - 55% (Exploded View) -->
+        <div class="story-beat beat-right" data-beat="1">
+          <span class="eyebrow-pill"><span class="pulse-dot"></span>02 / EXPLODED SUPPLY CHAIN</span>
+          <h2>Every layer of value,<br>deconstructed.</h2>
+          <p>See past middlemen markups. Separate mandi modal prices, transport cost, commission fees, and net farmer realization in real time.</p>
+          <div class="mini-metrics">
+            <div><strong>28+</strong><span>Mandis Mapped</span></div>
+            <div><strong>24+</strong><span>Commodities</span></div>
+          </div>
+        </div>
+
+        <!-- Beat 03: 55% - 80% -->
+        <div class="story-beat beat-left" data-beat="2">
+          <span class="eyebrow-pill"><span class="pulse-dot"></span>03 / AI & WEATHER TELEMETRY</span>
+          <h2>Precision timing<br>for every quintal.</h2>
+          <p>Hyperlocal weather forecasts and multilingual voice AI help you decide whether to sell today, store, or pool your harvest.</p>
+        </div>
+
+        <!-- Beat 04: 80% - 100% -->
+        <div class="story-beat beat-right" data-beat="3">
+          <span class="eyebrow-pill"><span class="pulse-dot"></span>04 / COLLECTIVE PROSPERITY</span>
+          <h2>Unite lots.<br>Unlock bulk premiums.</h2>
+          <p>Join regional farmer pools and connect directly with verified buyers across India.</p>
+          <div class="hero-actions">
+            <a href="#pools" class="btn btn-primary">Join a Selling Pool</a>
+          </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll down to inspect 3D model</span>
+          <div class="scroll-line"></div>
         </div>
       </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="container kpi-strip-wrap" aria-label="Platform highlights">
+      <dl class="hero-stats">
+        <div class="stat-card">
+          <dt>markets on the map</dt>
+          <dd id="stat-markets">28+</dd>
+        </div>
+        <div class="stat-card">
+          <dt>crops tracked</dt>
+          <dd id="stat-crops">24+</dd>
+        </div>
+        <div class="stat-card">
+          <dt>languages</dt>
+          <dd id="stat-langs">3</dd>
+        </div>
+        <div class="stat-card">
+          <dt>roles: farmer, FPO, buyer</dt>
+          <dd id="stat-roles">3</dd>
+        </div>
+      </dl>
     </section>
 
     <!-- Authentication Section -->
