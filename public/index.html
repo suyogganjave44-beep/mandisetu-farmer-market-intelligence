@@ -1,85 +1,291 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MandiSetu – Better Markets. Better Harvests.</title>
-<meta name="description" content="Transparent mandi prices, net take-home comparison, AI selling advice, weather alerts and collective selling for Indian farmers.">
-<meta name="theme-color" content="#0b2415">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MandiSetu – Transparent agricultural market intelligence, live AGMARKNET pricing, weather insights, collective selling pools, and AI-powered selling advisor for India's farmers." />
+  <title>MandiSetu – Better Markets. Better Harvests.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-<header class="nav">
-<a href="#hero" class="logo">🌾 MandiSetu</a>
-<nav aria-label="Main"><a href="#market">Markets</a><a href="#map">Map</a><a href="#crops">Crops</a><a href="#assistant">AI</a><a href="#weather">Weather</a><a href="#pools">Pools</a><a href="#orders" data-auth hidden>Orders</a></nav>
-<div class="right"><label for="lang" class="sr">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>
-<span id="who"></span><button type="button" id="logout" class="ghost" hidden>Log out</button></div>
-</header>
-<p id="error" role="alert"></p>
-<main id="main">
-<section id="hero"><canvas id="scene" aria-hidden="true"></canvas>
-<div class="hero-text"><p class="eyebrow">Transparent markets for India’s farmers</p>
-<h2>Better markets. Better harvests. Better futures.</h2>
-<p>Empowering India’s agricultural community with intelligent market insights, transparent pricing and AI-powered selling opportunities.</p>
-<div class="cta"><a class="btn" href="#market">Explore Markets</a><a class="btn ghost" href="#crops">Discover MandiSetu</a></div></div></section>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<section id="stats" class="reveal"><div class="grid4">
-<div class="glass stat"><b data-count id="s-markets">0</b><span>markets on the map</span></div>
-<div class="glass stat"><b data-count id="s-crops">0</b><span>crops tracked</span></div>
-<div class="glass stat"><b data-count="3">0</b><span>languages</span></div>
-<div class="glass stat"><b data-count="3">0</b><span>roles: farmer, FPO, buyer</span></div></div></section>
+  <!-- Top Navigation -->
+  <header class="site-header" role="banner">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="MandiSetu Home">
+        <span class="brand-icon" aria-hidden="true">🌾</span>
+        <span class="brand-text">MandiSetu</span>
+      </a>
 
-<section id="auth" class="reveal" aria-labelledby="h-auth"><h2 id="h-auth">Log in or create an account</h2>
-<div class="grid2">
-<form id="login" class="glass"><h3>Log in</h3>
-<label for="le">Email</label><input id="le" type="email" autocomplete="email" required>
-<label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
-<button type="submit" class="btn">Log in</button></form>
-<form id="register" class="glass"><h3>Create account</h3>
-<label for="rn">Full name</label><input id="rn" maxlength="60" autocomplete="name" required>
-<label for="re">Email</label><input id="re" type="email" autocomplete="email" required>
-<label for="rp">Password (min 8 characters)</label><input id="rp" type="password" minlength="8" autocomplete="new-password" required>
-<label for="rr">I am a</label><select id="rr"><option value="farmer">Farmer</option><option value="fpo">FPO / Farmer group</option><option value="buyer">Verified buyer</option></select>
-<button type="submit" class="btn">Sign up</button></form></div></section>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#markets">Markets</a>
+        <a href="#map-section">Map</a>
+        <a href="#crops">Crops</a>
+        <a href="#ai-advisor">AI</a>
+        <a href="#weather">Weather</a>
+        <a href="#pools">Pools</a>
+        <a href="#orders">Orders</a>
+      </nav>
 
-<section id="market" class="reveal" aria-labelledby="h-find"><h2 id="h-find">Live market intelligence</h2>
-<form id="form" class="glass row"><div><label for="commodity"><span id="l-crop">Crop</span></label><select id="commodity" required></select></div>
-<div><label for="qty"><span id="l-qty">Quantity (quintals)</span></label><input id="qty" type="number" min="1" max="100000" value="10" required inputmode="numeric"></div>
-<button type="submit" id="b-go" class="btn">Compare</button></form>
-<p class="note" id="disc"></p>
-<div class="scroll glass"><table><caption class="sr">Markets ranked by estimated take-home</caption>
-<thead><tr><th scope="col">#</th><th scope="col" id="t-m">Market</th><th scope="col" id="t-p">Price/qtl</th><th scope="col" id="t-n">Take-home (est.)</th><th scope="col" id="t-s">Data</th><th scope="col"><span class="sr">Action</span></th></tr></thead>
-<tbody id="rows"></tbody></table></div>
-<div id="advice" aria-live="polite" class="glass"></div>
-<h3>Official AGMARKNET prices</h3><div id="live" class="glass" aria-live="polite"></div></section>
+      <div class="nav-controls">
+        <label for="lang-select" class="sr-only">Language</label>
+        <select id="lang-select" class="glass-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option>
+        </select>
 
-<section id="map" class="reveal" aria-labelledby="h-map"><h2 id="h-map">Market map of India</h2>
-<div class="grid2"><div class="glass mapbox"><svg id="india" viewBox="0 0 310 320" role="group" aria-label="Map of India with market locations"></svg></div>
-<div id="mapinfo" class="glass" aria-live="polite"><p>Select a market marker to see its prices.</p></div></div></section>
+        <span id="user-badge" class="user-badge" hidden></span>
+        <button id="logout-btn" type="button" class="btn btn-ghost" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
 
-<section id="crops" class="reveal" aria-labelledby="h-crops"><h2 id="h-crops">Crops</h2><p class="note" id="crop-note"></p><div id="cropgrid" class="grid4"></div></section>
+  <main id="main-content" tabindex="-1">
+    <!-- 3D Interactive Hero -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div id="hero-3d-canvas" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
 
-<section id="assistant" class="reveal" aria-labelledby="h-ai"><h2 id="h-ai">Your intelligent partner in every selling decision.</h2>
-<div class="glass chat"><ul id="chatlog" class="log" aria-live="polite"></ul>
-<form id="chatform" class="row"><label for="chatin" class="sr">Ask a question</label><input id="chatin" maxlength="500" placeholder="Where can I get the best price for onions today?" required>
-<button type="button" id="mic" class="ghost" hidden aria-label="Speak your question">🎤</button><button type="submit" class="btn">Ask</button></form></div></section>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Transparent markets for India’s farmers
+          </span>
+          <h1 id="hero-heading">Better markets. Better harvests. Better futures.</h1>
+          <p class="hero-subtitle">
+            Empowering India’s agricultural community with intelligent market insights, transparent AGMARKNET pricing, collective selling pools, and AI-powered selling opportunities.
+          </p>
 
-<section id="weather" class="reveal" aria-labelledby="h-w"><h2 id="h-w">Weather intelligence</h2>
-<div class="row"><label for="city" class="sr">Location</label><select id="city"></select><button type="button" id="geo" class="ghost">Use my location</button></div>
-<div id="wx" class="grid4" aria-live="polite"></div><ul id="alerts" class="log"></ul></section>
+          <div class="hero-actions">
+            <a href="#markets" class="btn btn-primary">Explore Markets</a>
+            <a href="#crops" class="btn btn-secondary">Discover MandiSetu</a>
+          </div>
 
-<section id="pools" class="reveal" aria-labelledby="h-pool"><h2 id="h-pool">Collective selling pools</h2>
-<form id="poolform" class="glass row" hidden><div><label for="pc">Crop</label><select id="pc"></select></div>
-<div><label for="pq">Your lot (quintals)</label><input id="pq" type="number" min="1" max="100000" required inputmode="numeric"></div>
-<button type="submit" class="btn">Add my lot</button></form>
-<p class="note">Bulk premiums are negotiated with buyers and are not guaranteed.</p><ul id="poollist" class="log"></ul></section>
+          <dl class="hero-stats" aria-label="Platform highlights">
+            <div class="stat-card">
+              <dt>markets on the map</dt>
+              <dd id="stat-markets" data-target="28">28+</dd>
+            </div>
+            <div class="stat-card">
+              <dt>crops tracked</dt>
+              <dd id="stat-crops" data-target="24">24+</dd>
+            </div>
+            <div class="stat-card">
+              <dt>languages</dt>
+              <dd id="stat-langs" data-target="3">3</dd>
+            </div>
+            <div class="stat-card">
+              <dt>roles: farmer, FPO, buyer</dt>
+              <dd id="stat-roles" data-target="3">3</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
-<section id="orders" class="reveal" aria-labelledby="h-ord" hidden><h2 id="h-ord">Orders and marketplace</h2>
-<p class="note">Farmers post selling requests from the Market table. Buyers browse and accept, farmers schedule pickup, buyers mark paid.</p>
-<ul id="orderlist" class="log"></ul><p id="no-orders"></p></section>
-</main>
-<footer><p>Prices shown as “sample” are demo data. Estimates and AI advice are not guaranteed outcomes.</p></footer>
-<script src="hero.js"></script>
-<script src="app.js"></script>
-</body></html>
+    <!-- Authentication Section -->
+    <section id="auth-section" class="section container" aria-labelledby="auth-heading">
+      <div class="section-header">
+        <h2 id="auth-heading">Log in or create an account</h2>
+        <p>Access personalized take-home estimates, collective selling pools, and direct buyer orders.</p>
+      </div>
+
+      <div class="auth-grid">
+        <form id="login-form" class="card auth-card" novalidate>
+          <h3>Log in</h3>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" placeholder="farmer@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+          <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary full-width">Log in</button>
+        </form>
+
+        <form id="register-form" class="card auth-card" novalidate>
+          <h3>Create account</h3>
+          <div class="form-group">
+            <label for="reg-name">Full name</label>
+            <input id="reg-name" name="name" type="text" autocomplete="name" placeholder="Ramesh Patil" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="ramesh@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min 8 characters)</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-role">I am a</label>
+            <select id="reg-role" name="role">
+              <option value="farmer">Farmer</option>
+              <option value="fpo">FPO / Farmer group</option>
+              <option value="buyer">Verified buyer</option>
+            </select>
+          </div>
+          <p id="register-error" class="form-error" role="alert" aria-live="polite"></p>
+          <button type="submit" class="btn btn-secondary full-width">Sign up</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Live Market Intelligence -->
+    <section id="markets" class="section container" aria-labelledby="markets-heading">
+      <div class="section-header">
+        <h2 id="markets-heading">Live market intelligence</h2>
+        <p>Compare mandi modal prices and net take-home earnings after transport and mandi fees.</p>
+      </div>
+
+      <form id="market-compare-form" class="card toolbar-card">
+        <div class="form-group">
+          <label for="market-crop">Crop</label>
+          <select id="market-crop" name="crop"></select>
+        </div>
+        <div class="form-group">
+          <label for="market-qty">Quantity (quintals)</label>
+          <input id="market-qty" name="quantity" type="number" min="1" max="10000" value="10" required />
+        </div>
+        <div class="form-group form-action">
+          <button type="submit" class="btn btn-primary">Compare</button>
+        </div>
+      </form>
+
+      <div class="card table-card">
+        <div class="table-header-row">
+          <h3>Markets ranked by estimated take-home</h3>
+          <span class="badge-pill">Official AGMARKNET prices</span>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Market comparison table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Market</th>
+                <th scope="col">Price/qtl</th>
+                <th scope="col">Take-home (est.)</th>
+                <th scope="col">Data</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="market-table-body">
+              <tr>
+                <td colspan="6" class="empty-cell">Loading live mandi rates...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Market Map -->
+    <section id="map-section" class="section container" aria-labelledby="map-heading">
+      <div class="section-header">
+        <h2 id="map-heading">Market map of India</h2>
+        <p id="map-status">Select a market marker to see its prices.</p>
+      </div>
+      <div class="card map-card">
+        <div id="india-map" role="region" aria-label="Interactive map of Indian agricultural markets"></div>
+      </div>
+    </section>
+
+    <!-- Crops Catalog -->
+    <section id="crops" class="section container" aria-labelledby="crops-heading">
+      <div class="section-header">
+        <h2 id="crops-heading">Crops</h2>
+        <p>Explore tracked commodities, MSP benchmarks, and seasonal price trends.</p>
+      </div>
+      <div id="crops-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- AI Selling Advisor & Weather Intelligence -->
+    <div class="container dual-section-grid">
+      <section id="ai-advisor" class="card panel-card" aria-labelledby="ai-heading">
+        <h2 id="ai-heading">Your intelligent partner in every selling decision.</h2>
+        <p class="panel-desc">Ask about price trends, storage vs. immediate sale, or transport economics.</p>
+
+        <form id="ai-form" class="ai-input-row">
+          <label for="ai-question" class="sr-only">Ask a question</label>
+          <input id="ai-question" type="text" placeholder="Ask a question (e.g. Should I sell onion in Lasalgaon today?)" required />
+          <button id="voice-btn" type="button" class="btn btn-ghost" aria-label="Use voice input">🎤</button>
+          <button type="submit" class="btn btn-primary">Ask</button>
+        </form>
+
+        <div id="ai-response" class="ai-response-box" aria-live="polite">
+          Ask a question above to get instant market guidance.
+        </div>
+      </section>
+
+      <section id="weather" class="card panel-card" aria-labelledby="weather-heading">
+        <h2 id="weather-heading">Weather intelligence</h2>
+        <p class="panel-desc">Hyperlocal forecast to plan harvest, drying, and transit.</p>
+
+        <form id="weather-form" class="weather-input-row">
+          <label for="weather-location" class="sr-only">Location</label>
+          <input id="weather-location" type="text" placeholder="Enter district or city (e.g. Nashik)" />
+          <button id="geo-btn" type="button" class="btn btn-secondary">Use my location</button>
+          <button type="submit" class="btn btn-primary">Check</button>
+        </form>
+
+        <div id="weather-result" class="weather-box" aria-live="polite">
+          Enter a location or tap "Use my location" for local harvest weather alerts.
+        </div>
+      </section>
+    </div>
+
+    <!-- Collective Selling Pools -->
+    <section id="pools" class="section container" aria-labelledby="pools-heading">
+      <div class="section-header">
+        <h2 id="pools-heading">Collective selling pools</h2>
+        <p>Combine small lots with neighboring farmers to unlock bulk buyer premiums.</p>
+      </div>
+
+      <form id="pool-form" class="card toolbar-card">
+        <div class="form-group">
+          <label for="pool-crop">Crop</label>
+          <select id="pool-crop" name="crop"></select>
+        </div>
+        <div class="form-group">
+          <label for="pool-qty">Your lot (quintals)</label>
+          <input id="pool-qty" name="quantity" type="number" min="1" max="5000" value="15" required />
+        </div>
+        <div class="form-group form-action">
+          <button type="submit" class="btn btn-primary">Add my lot</button>
+        </div>
+      </form>
+      <p class="disclaimer-note">Bulk premiums are negotiated with buyers and are not guaranteed.</p>
+      <div id="pools-list" class="cards-grid"></div>
+    </section>
+
+    <!-- Orders and Marketplace -->
+    <section id="orders" class="section container" aria-labelledby="orders-heading">
+      <div class="section-header">
+        <h2 id="orders-heading">Orders and marketplace</h2>
+        <p>Farmers post selling requests from the Market table. Buyers browse and accept, farmers schedule pickup, buyers mark paid.</p>
+      </div>
+      <div id="orders-list" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p><strong>MandiSetu</strong> — Empowering India’s farmers with transparent market intelligence.</p>
+      <p class="footer-note">Prices shown as “sample” are demo data. Estimates and AI advice are not guaranteed outcomes.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="/hero.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
