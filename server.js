@@ -66,4 +66,6 @@ function createApp() {
 if (require.main === module) {
   createApp().listen(process.env.PORT || 8080, () => console.log('MandiSetu running'));
 }
-module.exports = { createApp };
+const app = createApp();
+module.exports = app;
+module.exports.createApp = createApp;
