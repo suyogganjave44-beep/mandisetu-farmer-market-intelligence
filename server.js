@@ -5,7 +5,9 @@ const express = require('express');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const { rankOptions, validateQuery, addToPool, netRealization } = require('./lib/logic');
-const { getAdvice } = require('./lib/advice');
+const { getAdvice, chat, detectCommodity } = require('./lib/advice');
+const { fetchLive } = require('./lib/agmarknet');
+const { weatherSummary } = require('./lib/weather');
 const { createStore } = require('./lib/store');
 const auth = require('./lib/auth');
 const data = require('./data/prices.json');
@@ -72,6 +74,38 @@ function createApp({ store = createStore(), secret = process.env.SESSION_SECRET 
     if (!v.ok) return res.status(400).json({ error: v.error });
     const lang = ['en', 'hi', 'mr'].includes(req.body.lang) ? req.body.lang : 'en';
     res.json(await getAdvice(rankOptions(data.records, v.value), lang));
+  }));
+
+  app.get('/api/crops', (_req, res) => res.json({ sample: true, crops: ['Wheat', 'Rice', 'Onion', 'Tomato', 'Cotton', 'Soybean', 'Sugarcane'].map((name) => {
+    const rs = data.records.filter((r) => r.commodity === name), p = rs.map((r) => r.modalPrice);
+    return { name, markets: rs.length, minModal: p.length ? Math.min(...p) : null, maxModal: p.length ? Math.max(...p) : null, date: rs[0] ? rs[0].date : null };
+  }) }));
+  app.get('/api/markets', (_req, res) => {
+    const m = {};
+    data.records.forEach((r) => { (m[r.market] = m[r.market] || { market: r.market, state: r.state, lat: r.lat, lng: r.lng, crops: [] }).crops.push({ commodity: r.commodity, grade: r.grade, modalPrice: r.modalPrice, date: r.date }); });
+    res.json({ sample: true, note: 'Sample data. Min/max prices are not in the sample set.', markets: Object.values(m) });
+  });
+  app.get('/api/live', wrap(async (req, res) => {
+    const commodity = String(req.query.commodity || ''), state = String(req.query.state || '');
+    if (!/^[A-Za-z ]{2,40}$/.test(commodity) || (state && !/^[A-Za-z ]{2,40}$/.test(state))) return res.status(400).json({ error: 'Invalid search' });
+    res.json(await fetchLive({ commodity, state }));
+  }));
+  app.get('/api/weather', wrap(async (req, res) => {
+    const lat = Number(req.query.lat), lon = Number(req.query.lon);
+    if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180)) return res.status(400).json({ error: 'Invalid location' });
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=precipitation_probability_max,temperature_2m_max&timezone=auto&forecast_days=3`, { signal: AbortSignal.timeout(6000) });
+      if (!r.ok) throw new Error('weather');
+      res.json(weatherSummary(await r.json()));
+    } catch { res.status(502).json({ error: 'Weather service is unavailable right now' }); }
+  }));
+  app.post('/api/chat', wrap(async (req, res) => {
+    const message = String(req.body?.message || '').trim();
+    if (!message || message.length > 500) return res.status(400).json({ error: 'Ask a question (max 500 characters)' });
+    const lang = ['en', 'hi', 'mr'].includes(req.body.lang) ? req.body.lang : 'en';
+    const commodity = detectCommodity(message, commodities);
+    const options = commodity ? rankOptions(data.records, { commodity, qty: 10 }) : [];
+    res.json({ ...(await chat({ message, options, commodity, lang })), commodity, basis: options.length ? 'sample data' : 'no data' });
   }));
 
   // ---- pools (collective selling)

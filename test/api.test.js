@@ -51,3 +51,17 @@ test('pools: login required, merge quantities', async () => {
   assert.strictEqual(p.json.totalQty, 25);
 });
 test('advice works without API key', async () => assert.ok((await call('/api/advice', { method: 'POST', body: { commodity: 'Tomato', qty: 4 } })).json.text));
+test('crops, markets and live endpoints are honest', async () => {
+  const c = (await call('/api/crops')).json;
+  assert.ok(c.sample && c.crops.find((x) => x.name === 'Cotton').markets === 0);
+  const m = (await call('/api/markets')).json;
+  assert.ok(m.markets.every((x) => typeof x.lat === 'number'));
+  assert.strictEqual((await call('/api/live?commodity=Onion')).json.live, false);
+  assert.strictEqual((await call('/api/live?commodity=%3Cx%3E')).status, 400);
+  assert.strictEqual((await call('/api/weather?lat=999&lon=1')).status, 400);
+});
+test('chat endpoint validates and answers', async () => {
+  assert.strictEqual((await call('/api/chat', { method: 'POST', body: { message: '' } })).status, 400);
+  const r = (await call('/api/chat', { method: 'POST', body: { message: 'best price for onion?', lang: 'en' } })).json;
+  assert.ok(r.text && r.commodity === 'Onion');
+});

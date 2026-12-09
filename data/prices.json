@@ -1,11 +1,134 @@
-{"origin":"Nashik","records":[
-{"market":"Lasalgaon APMC","state":"Maharashtra","commodity":"Onion","grade":"FAQ","unit":"Quintal","date":"2026-12-08","modalPrice":1850,"distanceKm":40,"source":"sample"},
-{"market":"Pune APMC","state":"Maharashtra","commodity":"Onion","grade":"FAQ","unit":"Quintal","date":"2026-12-08","modalPrice":2050,"distanceKm":210,"source":"sample"},
-{"market":"Vashi APMC","state":"Maharashtra","commodity":"Onion","grade":"FAQ","unit":"Quintal","date":"2026-12-08","modalPrice":2200,"distanceKm":170,"source":"sample"},
-{"market":"Nagpur APMC","state":"Maharashtra","commodity":"Onion","grade":"FAQ","unit":"Quintal","date":"2026-12-08","modalPrice":2300,"distanceKm":690,"source":"sample"},
-{"market":"Lasalgaon APMC","state":"Maharashtra","commodity":"Tomato","grade":"FAQ","unit":"Quintal","date":"2026-12-08","modalPrice":1400,"distanceKm":40,"source":"sample"},
-{"market":"Vashi APMC","state":"Maharashtra","commodity":"Tomato","grade":"FAQ","unit":"Quintal","date":"2026-12-08","modalPrice":1900,"distanceKm":170,"source":"sample"},
-{"market":"Pune APMC","state":"Maharashtra","commodity":"Tomato","grade":"FAQ","unit":"Quintal","date":"2026-12-08","modalPrice":1700,"distanceKm":210,"source":"sample"},
-{"market":"Pune APMC","state":"Maharashtra","commodity":"Grapes","grade":"A","unit":"Quintal","date":"2026-12-08","modalPrice":6200,"distanceKm":210,"source":"sample"},
-{"market":"Vashi APMC","state":"Maharashtra","commodity":"Grapes","grade":"A","unit":"Quintal","date":"2026-12-08","modalPrice":6800,"distanceKm":170,"source":"sample"}
-],"buyers":[{"id":"B1","name":"Sahyadri Traders (verified)"},{"id":"B2","name":"FreshMart Procurement (verified)"}]}
+{
+ "origin": "Nashik",
+ "records": [
+  {
+   "market": "Lasalgaon APMC",
+   "state": "Maharashtra",
+   "commodity": "Onion",
+   "grade": "FAQ",
+   "unit": "Quintal",
+   "date": "2026-12-08",
+   "modalPrice": 1850,
+   "distanceKm": 40,
+   "source": "sample",
+   "lat": 20.14,
+   "lng": 74.24
+  },
+  {
+   "market": "Pune APMC",
+   "state": "Maharashtra",
+   "commodity": "Onion",
+   "grade": "FAQ",
+   "unit": "Quintal",
+   "date": "2026-12-08",
+   "modalPrice": 2050,
+   "distanceKm": 210,
+   "source": "sample",
+   "lat": 18.52,
+   "lng": 73.86
+  },
+  {
+   "market": "Vashi APMC",
+   "state": "Maharashtra",
+   "commodity": "Onion",
+   "grade": "FAQ",
+   "unit": "Quintal",
+   "date": "2026-12-08",
+   "modalPrice": 2200,
+   "distanceKm": 170,
+   "source": "sample",
+   "lat": 19.07,
+   "lng": 72.99
+  },
+  {
+   "market": "Nagpur APMC",
+   "state": "Maharashtra",
+   "commodity": "Onion",
+   "grade": "FAQ",
+   "unit": "Quintal",
+   "date": "2026-12-08",
+   "modalPrice": 2300,
+   "distanceKm": 690,
+   "source": "sample",
+   "lat": 21.15,
+   "lng": 79.09
+  },
+  {
+   "market": "Lasalgaon APMC",
+   "state": "Maharashtra",
+   "commodity": "Tomato",
+   "grade": "FAQ",
+   "unit": "Quintal",
+   "date": "2026-12-08",
+   "modalPrice": 1400,
+   "distanceKm": 40,
+   "source": "sample",
+   "lat": 20.14,
+   "lng": 74.24
+  },
+  {
+   "market": "Vashi APMC",
+   "state": "Maharashtra",
+   "commodity": "Tomato",
+   "grade": "FAQ",
+   "unit": "Quintal",
+   "date": "2026-12-08",
+   "modalPrice": 1900,
+   "distanceKm": 170,
+   "source": "sample",
+   "lat": 19.07,
+   "lng": 72.99
+  },
+  {
+   "market": "Pune APMC",
+   "state": "Maharashtra",
+   "commodity": "Tomato",
+   "grade": "FAQ",
+   "unit": "Quintal",
+   "date": "2026-12-08",
+   "modalPrice": 1700,
+   "distanceKm": 210,
+   "source": "sample",
+   "lat": 18.52,
+   "lng": 73.86
+  },
+  {
+   "market": "Pune APMC",
+   "state": "Maharashtra",
+   "commodity": "Grapes",
+   "grade": "A",
+   "unit": "Quintal",
+   "date": "2026-12-08",
+   "modalPrice": 6200,
+   "distanceKm": 210,
+   "source": "sample",
+   "lat": 18.52,
+   "lng": 73.86
+  },
+  {
+   "market": "Vashi APMC",
+   "state": "Maharashtra",
+   "commodity": "Grapes",
+   "grade": "A",
+   "unit": "Quintal",
+   "date": "2026-12-08",
+   "modalPrice": 6800,
+   "distanceKm": 170,
+   "source": "sample",
+   "lat": 19.07,
+   "lng": 72.99
+  }
+ ],
+ "buyers": [
+  {
+   "id": "B1",
+   "name": "Sahyadri Traders (verified)"
+  },
+  {
+   "id": "B2",
+   "name": "FreshMart Procurement (verified)"
+  }
+ ],
+ "originLat": 20.0,
+ "originLng": 73.79
+}

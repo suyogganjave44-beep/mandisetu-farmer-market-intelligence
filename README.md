@@ -58,7 +58,8 @@ Open http://localhost:8080
 | Name | Purpose |
 |---|---|
 | `SESSION_SECRET` | **Required in production**: long random string that signs login cookies |
-| `GEMINI_API_KEY` | Optional: enables Gemini advice |
+| `GEMINI_API_KEY` | Optional: enables Gemini advice and the AI assistant |
+| `DATA_GOV_API_KEY` | Optional: free key from data.gov.in; enables live AGMARKNET prices (otherwise clearly labelled sample data) |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` / `KV_REST_API_TOKEN`) | Persistent storage for accounts, orders and pools; in-memory if unset |
 
 ## Deploy to Google Cloud Run
@@ -80,3 +81,6 @@ gcloud run deploy mandisetu --source . --region asia-south1 \
 
 ## License
 MIT
+
+## Design
+Cinematic layered-parallax farmland hero on a lightweight 2D canvas (fast on phones, honours reduced-motion), glassmorphism UI, stylised India market map, crop cards, AI assistant with voice input, Open-Meteo weather, collective pools and role-based orders.
