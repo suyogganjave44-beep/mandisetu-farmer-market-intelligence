@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MandiSetu – Transparent Markets for Farmers</title>
+<meta name="description" content="Compare mandi prices, see net take-home, sell together with your FPO.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><h1 id="title">MandiSetu</h1>
+<label for="lang"><span id="l-lang">Language</span></label>
+<select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></header>
+<main id="main">
+<section aria-labelledby="h-find"><h2 id="h-find">Find the best market</h2>
+<form id="form">
+<label for="commodity"><span id="l-crop">Crop</span></label><select id="commodity" required></select>
+<label for="qty"><span id="l-qty">Quantity (quintals)</span></label><input id="qty" type="number" min="1" max="100000" value="10" required inputmode="numeric">
+<button type="submit" id="b-go">Compare</button>
+</form>
+<p id="error" role="alert"></p></section>
+<section aria-labelledby="h-res"><h2 id="h-res">Results</h2>
+<p class="note" id="disc"></p>
+<div class="scroll"><table><caption class="sr">Markets ranked by estimated take-home</caption>
+<thead><tr><th scope="col">#</th><th scope="col" id="t-m">Market</th><th scope="col" id="t-p">Price/qtl</th><th scope="col" id="t-n">Take-home (est.)</th><th scope="col" id="t-s">Data</th><th scope="col"><span class="sr">Action</span></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div id="advice" aria-live="polite" class="card"></div></section>
+<section aria-labelledby="h-fpo"><h2 id="h-fpo">Sell together (FPO)</h2>
+<form id="pool"><label for="fpo">FPO name</label><input id="fpo" maxlength="60" required>
+<button type="submit">Add my lot to pool</button></form>
+<p id="poolout" aria-live="polite"></p></section>
+<section aria-labelledby="h-ord"><h2 id="h-ord">My orders</h2>
+<ul id="orders"></ul><p id="status" aria-live="polite" class="sr"></p></section>
+</main>
+<script src="app.js"></script>
+</body></html>
